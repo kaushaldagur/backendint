@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Task API Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">▮▮</span>
+      <div>
+        <div class="brand-title">Task API Console</div>
+        <div class="brand-sub">JWT auth · RBAC demo client</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="login">Login</button>
+      <button class="nav-item" data-view="register">Register</button>
+      <button class="nav-item" data-view="dashboard" id="nav-dashboard" disabled>Dashboard</button>
+    </nav>
+
+    <div class="session" id="session-box">
+      <div class="session-label">Session</div>
+      <div class="session-value" id="session-status">Not authenticated</div>
+      <button class="btn btn-ghost btn-small" id="logout-btn" style="display:none;">Log out</button>
+    </div>
+
+    <div class="api-target">
+      <label for="api-base">API base URL</label>
+      <input id="api-base" type="text" value="http://localhost:5000/api/v1" spellcheck="false" />
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- LOGIN VIEW -->
+    <section class="view active" id="view-login">
+      <header class="view-header">
+        <span class="eyebrow">01 — Authenticate</span>
+        <h1>Log in</h1>
+        <p class="sub">Use your registered email and password to receive an access token.</p>
+      </header>
+
+      <form class="card form" id="login-form">
+        <label>Email
+          <input type="email" name="email" required placeholder="jane@example.com" />
+        </label>
+        <label>Password
+          <input type="password" name="password" required placeholder="••••••••" />
+        </label>
+        <button class="btn btn-primary" type="submit">Log in</button>
+        <p class="hint">No account yet? <a href="#" data-view-link="register">Register one</a>.</p>
+      </form>
+
+      <div class="banner" id="login-banner"></div>
+    </section>
+
+    <!-- REGISTER VIEW -->
+    <section class="view" id="view-register">
+      <header class="view-header">
+        <span class="eyebrow">01 — Authenticate</span>
+        <h1>Create an account</h1>
+        <p class="sub">New accounts are always created with the <code>user</code> role. Admin accounts are seeded server-side.</p>
+      </header>
+
+      <form class="card form" id="register-form">
+        <label>Full name
+          <input type="text" name="name" required placeholder="Jane Doe" />
+        </label>
+        <label>Email
+          <input type="email" name="email" required placeholder="jane@example.com" />
+        </label>
+        <label>Password
+          <input type="password" name="password" required minlength="8" placeholder="At least 8 characters, 1 number" />
+        </label>
+        <button class="btn btn-primary" type="submit">Register</button>
+        <p class="hint">Already have an account? <a href="#" data-view-link="login">Log in</a>.</p>
+      </form>
+
+      <div class="banner" id="register-banner"></div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section class="view" id="view-dashboard">
+      <header class="view-header">
+        <span class="eyebrow">02 — Protected dashboard</span>
+        <h1>Tasks</h1>
+        <p class="sub" id="dashboard-sub">Signed in.</p>
+      </header>
+
+      <div class="card form" id="task-form-card">
+        <h2 class="card-title">New task</h2>
+        <form id="task-form" class="form form-row">
+          <label class="grow">Title
+            <input type="text" name="title" required maxlength="150" placeholder="Write the README" />
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="pending">pending</option>
+              <option value="in_progress">in_progress</option>
+              <option value="completed">completed</option>
+            </select>
+          </label>
+          <label class="grow">Description
+            <input type="text" name="description" maxlength="2000" placeholder="Optional details" />
+          </label>
+          <button class="btn btn-primary" type="submit">Add task</button>
+        </form>
+      </div>
+
+      <div class="banner" id="dashboard-banner"></div>
+
+      <div class="task-list" id="task-list">
+        <div class="empty-state" id="empty-state">No tasks yet. Add one above.</div>
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+  </main>
+
+  <!-- Request log (signature element) -->
+  <aside class="log-panel">
+    <div class="log-header">
+      <span>Request log</span>
+      <button class="btn btn-ghost btn-tiny" id="clear-log">Clear</button>
+    </div>
+    <div class="log-list" id="log-list">
+      <div class="log-empty">API calls will appear here as you use the console.</div>
+    </div>
+  </aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
